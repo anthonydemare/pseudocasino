@@ -122,7 +122,6 @@ input:focus, select:focus, textarea:focus {
 }
 
 img {
-    width: min(150px, 26vw) !important;
     height: auto;
     margin: 8px;
     border: 2px solid #d8bd72;
@@ -132,6 +131,20 @@ img {
     vertical-align: middle;
     animation: dealIn 0.45s ease-out both;
     transition: transform 0.2s ease;
+}
+
+/* Every playing card: identical size and 5:7 proportions */
+img[src$="#card"] {
+    width: 130px;
+    height: auto;
+    aspect-ratio: 5 / 7;
+    object-fit: contain;
+}
+
+/* Roulette result image */
+img[src$="#wheel"] {
+    width: min(320px, 80vw);
+    aspect-ratio: auto;
 }
 
 img:hover {
@@ -159,9 +172,9 @@ hr {
         margin: 6px 0;
     }
 
-    img {
-        width: min(125px, 28vw) !important;
-        margin: 5px;
+    img[src$="#card"] {
+        width: 88px;
+        margin: 4px;
     }
 }
 """)
@@ -429,12 +442,16 @@ def rank_title(chips: int) -> str:
 def card_to_image(card: Card) -> str:
     '''converts a card to an image link
     this image link can be added to drafter
+    the #card tag at the end doesn't change the image,
+    it just lets the CSS size every card identically
     '''
-    return card_images[format_card(Card(card.number, card.suit.lower()))]
+    return card_images[format_card(Card(card.number, card.suit.lower()))] + "#card"
 
 def show_cards(cards: list[Card]) -> list:
-    '''Turn a list of cards into a list of Images.'''
-    return [Image(card_to_image(card), width=200) for card in cards]
+    '''Turn a list of cards into a list of Images.
+    Size is controlled by the CSS so every card matches.
+    '''
+    return [Image(card_to_image(card)) for card in cards]
 
 def new_deck() -> list[Card]:
     '''Return a freshly shuffled 52-card deck.'''
@@ -1016,7 +1033,9 @@ def poker_score(state: State, player: Player) -> tuple[tuple[int, ...], str]:
     return evaluate_hand(player.cards)
 
 HAND_TABLE = [0.15, 0.45, 0.60, 0.72, 0.80, 0.85, 0.92, 0.97, 0.99, 1.0]
-THREE_TABLE = [0.25, 0.60, 0.80, 0.75, 0.90, 0.98]
+#three-card order: high card, pair, flush, straight, three of a kind, straight flush
+#(a straight beats a flush in three-card poker)
+THREE_TABLE = [0.25, 0.60, 0.75, 0.80, 0.90, 0.98]
 
 def hand_strength(state: State, player: Player) -> float:
     '''How good does a bot THINK its hand is? 0.0 (trash) to 1.0 (unbeatable).'''
@@ -1729,7 +1748,7 @@ def spin_roulette(
         content.append("Your number selection: " + roulette_bet + "\n")
     content.extend([
         "\nWinning number: " + str(number) + " (" + color + ")\n",
-        Image(roulette_images[number]),
+        Image(roulette_images[number] + "#wheel"),
         "\n\n",
         state.message,
         "\n",
@@ -1808,7 +1827,7 @@ def spin_slots(state: State, bet_amount: str) -> Page:
         content.extend(bet_picker(state))
         content.append(Button("Spin Again", "spin_slots"))
     else:
-        content.append(Button("ð Beg for Chips", "free_chips"))
+        content.append(Button("🎁 Beg for Chips", "free_chips"))
     content.append(Button("Return to Casino", "index"))
     return Page(state, content)
 
@@ -1845,5 +1864,3 @@ start_server(State(
     last_net=0,
     toast=""
 ))
-
-

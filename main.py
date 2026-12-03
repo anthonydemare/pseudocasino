@@ -133,12 +133,8 @@ img {
     transition: transform 0.2s ease;
 }
 
-/* Every playing card: identical size and 5:7 proportions */
 img[src$="#card"] {
     width: 130px;
-    height: auto;
-    aspect-ratio: 5 / 7;
-    object-fit: contain;
 }
 
 /* Roulette result image */
@@ -173,7 +169,8 @@ hr {
     }
 
     img[src$="#card"] {
-        width: 88px;
+        width: 88px !important;
+        height: auto !important;
         margin: 4px;
     }
 }
@@ -188,58 +185,58 @@ class Card:
     suit: str
 
 card_images = {
-    "ace_spades" : "https://i.postimg.cc/BLqV64YH/ace-of-spades.png",
-    "two_spades" : "https://i.postimg.cc/ZBTMR47v/2-of-spades.png",
-    "three_spades" : "https://i.postimg.cc/sQVNXs6W/3-of-spades.png",
-    "four_spades" : "https://i.postimg.cc/7GxW6wsG/4-of-spades.png",
-    "five_spades" : "https://i.postimg.cc/PptRxT3L/5-of-spades.png",
-    "six_spades" : "https://i.postimg.cc/9RWnMC8z/6-of-spades.png",
-    "seven_spades" : "https://i.postimg.cc/34KcRYSN/7-of-spades.png",
-    "eight_spades" : "https://i.postimg.cc/R6MDF4sF/8-of-spades.png",
-    "nine_spades" : "https://i.postimg.cc/8FdYNjHM/9-of-spades.png",
-    "ten_spades" : "https://i.postimg.cc/MMWFTqPG/10-of-spades.png",
-    "jack_spades" : "https://i.postimg.cc/1g1dkppx/jack-of-spades2.png",
-    "queen_spades" : "https://i.postimg.cc/1g1dkpDY/queen-of-spades2.png",
-    "king_spades" : "https://i.postimg.cc/Y4BP51QP/king-of-spades2.png",
-    "ace_hearts" : "https://i.postimg.cc/KK7WxRN8/ace-of-hearts.png",
-    "two_hearts" : "https://i.postimg.cc/xkGZncRV/2-of-hearts.png",
-    "three_hearts" : "https://i.postimg.cc/sBPLsvcR/3-of-hearts.png",
-    "four_hearts" : "https://i.postimg.cc/3yjqYdBT/4-of-hearts.png",
-    "five_hearts" : "https://i.postimg.cc/mc3nBtwR/5-of-hearts.png",
-    "six_hearts" : "https://i.postimg.cc/PLb7TP4T/6-of-hearts.png",
-    "seven_hearts" : "https://i.postimg.cc/p9QSRpZP/7-of-hearts.png",
-    "eight_hearts" : "https://i.postimg.cc/WDmyThnN/8-of-hearts.png",
-    "nine_hearts" : "https://i.postimg.cc/PLb7TP4f/9-of-hearts.png",
-    "ten_hearts" : "https://i.postimg.cc/3yjqYdBJ/10-of-hearts.png",
-    "jack_hearts" : "https://i.postimg.cc/qtHFP88d/jack-of-hearts2.png",
-    "queen_hearts" : "https://i.postimg.cc/SXbPBWcD/queen-of-hearts2.png",
-    "king_hearts" : "https://i.postimg.cc/XZ6PRw9T/king-of-hearts2.png",
-    "ace_clubs" : "https://i.postimg.cc/Z9PQ4Cc3/ace-of-clubs.png",
-    "two_clubs" : "https://i.postimg.cc/Tyjsfp9P/2-of-clubs.png",
-    "three_clubs" : "https://i.postimg.cc/yJhGskPW/3-of-clubs.png",
-    "four_clubs" : "https://i.postimg.cc/gwy7mnDn/4-of-clubs.png",
-    "five_clubs" : "https://i.postimg.cc/DWQNn8gW/5-of-clubs.png",
-    "six_clubs" : "https://i.postimg.cc/PLb7TP4p/6-of-clubs.png",
-    "seven_clubs" : "https://i.postimg.cc/06G4PbfJ/7-of-clubs.png",
-    "eight_clubs" : "https://i.postimg.cc/v17Kbczx/8-of-clubs.png",
-    "nine_clubs" : "https://i.postimg.cc/v17Kbczn/9-of-clubs.png",
-    "ten_clubs" : "https://i.postimg.cc/d7RfwLBy/10-of-clubs.png",
-    "jack_clubs" : "https://i.postimg.cc/zLYQsnn5/jack-of-clubs2.png",
-    "queen_clubs" : "https://i.postimg.cc/SXbPBWc3/queen-of-clubs2.png",
-    "king_clubs" : "https://i.postimg.cc/mcWnvQQf/king-of-clubs2.png",
-    "ace_diamonds" : "https://i.postimg.cc/HJ0NdV2D/ace-of-diamonds.png",
-    "two_diamonds" : "https://i.postimg.cc/hJ8Ycf0k/2-of-diamonds.png",
-    "three_diamonds" : "https://i.postimg.cc/qtcF4zGS/3-of-diamonds.png",
-    "four_diamonds" : "https://i.postimg.cc/B85z4XgW/4-of-diamonds.png",
-    "five_diamonds" : "https://i.postimg.cc/d7RfwL9g/5-of-diamonds.png",
-    "six_diamonds" : "https://i.postimg.cc/SXLPkJGw/6-of-diamonds.png",
-    "seven_diamonds" : "https://i.postimg.cc/jW61tLh9/7-of-diamonds.png",
-    "eight_diamonds" : "https://i.postimg.cc/CZp23jjw/8-of-diamonds.png",
-    "nine_diamonds" : "https://i.postimg.cc/LqFWczz2/9-of-diamonds.png",
-    "ten_diamonds" : "https://i.postimg.cc/67xPkddX/10-of-diamonds.png",
-    "jack_diamonds" : "https://i.postimg.cc/HJ1NqQQm/jack-of-diamonds2.png",
-    "queen_diamonds" : "https://i.postimg.cc/nsfWyvqS/queen-of-diamonds2.png",
-    "king_diamonds" : "https://i.postimg.cc/yJCGMF0M/king-of-diamonds2.png"
+    "ace_spades" : "https://deckofcardsapi.com/static/img/AS.png",
+    "two_spades" : "https://deckofcardsapi.com/static/img/2S.png",
+    "three_spades" : "https://deckofcardsapi.com/static/img/3S.png",
+    "four_spades" : "https://deckofcardsapi.com/static/img/4S.png",
+    "five_spades" : "https://deckofcardsapi.com/static/img/5S.png",
+    "six_spades" : "https://deckofcardsapi.com/static/img/6S.png",
+    "seven_spades" : "https://deckofcardsapi.com/static/img/7S.png",
+    "eight_spades" : "https://deckofcardsapi.com/static/img/8S.png",
+    "nine_spades" : "https://deckofcardsapi.com/static/img/9S.png",
+    "ten_spades" : "https://deckofcardsapi.com/static/img/0S.png",
+    "jack_spades" : "https://deckofcardsapi.com/static/img/JS.png",
+    "queen_spades" : "https://deckofcardsapi.com/static/img/QS.png",
+    "king_spades" : "https://deckofcardsapi.com/static/img/KS.png",
+    "ace_hearts" : "https://deckofcardsapi.com/static/img/AH.png",
+    "two_hearts" : "https://deckofcardsapi.com/static/img/2H.png",
+    "three_hearts" : "https://deckofcardsapi.com/static/img/3H.png",
+    "four_hearts" : "https://deckofcardsapi.com/static/img/4H.png",
+    "five_hearts" : "https://deckofcardsapi.com/static/img/5H.png",
+    "six_hearts" : "https://deckofcardsapi.com/static/img/6H.png",
+    "seven_hearts" : "https://deckofcardsapi.com/static/img/7H.png",
+    "eight_hearts" : "https://deckofcardsapi.com/static/img/8H.png",
+    "nine_hearts" : "https://deckofcardsapi.com/static/img/9H.png",
+    "ten_hearts" : "https://deckofcardsapi.com/static/img/0H.png",
+    "jack_hearts" : "https://deckofcardsapi.com/static/img/JH.png",
+    "queen_hearts" : "https://deckofcardsapi.com/static/img/QH.png",
+    "king_hearts" : "https://deckofcardsapi.com/static/img/KH.png",
+    "ace_clubs" : "https://deckofcardsapi.com/static/img/AC.png",
+    "two_clubs" : "https://deckofcardsapi.com/static/img/2C.png",
+    "three_clubs" : "https://deckofcardsapi.com/static/img/3C.png",
+    "four_clubs" : "https://deckofcardsapi.com/static/img/4C.png",
+    "five_clubs" : "https://deckofcardsapi.com/static/img/5C.png",
+    "six_clubs" : "https://deckofcardsapi.com/static/img/6C.png",
+    "seven_clubs" : "https://deckofcardsapi.com/static/img/7C.png",
+    "eight_clubs" : "https://deckofcardsapi.com/static/img/8C.png",
+    "nine_clubs" : "https://deckofcardsapi.com/static/img/9C.png",
+    "ten_clubs" : "https://deckofcardsapi.com/static/img/0C.png",
+    "jack_clubs" : "https://deckofcardsapi.com/static/img/JC.png",
+    "queen_clubs" : "https://deckofcardsapi.com/static/img/QC.png",
+    "king_clubs" : "https://deckofcardsapi.com/static/img/KC.png",
+    "ace_diamonds" : "https://deckofcardsapi.com/static/img/AD.png",
+    "two_diamonds" : "https://deckofcardsapi.com/static/img/2D.png",
+    "three_diamonds" : "https://deckofcardsapi.com/static/img/3D.png",
+    "four_diamonds" : "https://deckofcardsapi.com/static/img/4D.png",
+    "five_diamonds" : "https://deckofcardsapi.com/static/img/5D.png",
+    "six_diamonds" : "https://deckofcardsapi.com/static/img/6D.png",
+    "seven_diamonds" : "https://deckofcardsapi.com/static/img/7D.png",
+    "eight_diamonds" : "https://deckofcardsapi.com/static/img/8D.png",
+    "nine_diamonds" : "https://deckofcardsapi.com/static/img/9D.png",
+    "ten_diamonds" : "https://deckofcardsapi.com/static/img/0D.png",
+    "jack_diamonds" : "https://deckofcardsapi.com/static/img/JD.png",
+    "queen_diamonds" : "https://deckofcardsapi.com/static/img/QD.png",
+    "king_diamonds" : "https://deckofcardsapi.com/static/img/KD.png"
     }
 
 roulette_images = {
